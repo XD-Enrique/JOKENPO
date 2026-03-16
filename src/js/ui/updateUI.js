@@ -2,7 +2,7 @@ export function showResult(text) {
 
     const resultElement = document.getElementById("result");
 
-    resultElement.textContent = text;
+    setTimeout(() =>resultElement.textContent = text, 1000);
 }
 
 export function uptadeScoreUI(score) {
