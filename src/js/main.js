@@ -23,7 +23,7 @@ buttons.forEach(button => {
 
         saveScore(score);
 
-       setTimeout(() => uptadeScoreUI(score), 1000);
+       uptadeScoreUI(score);
 
         showResult(
             `Você ${playerChoice} | Computador: ${computerChoice} ${result}`
