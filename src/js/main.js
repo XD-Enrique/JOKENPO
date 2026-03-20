@@ -1,13 +1,14 @@
 import { checkWinner } from "./game/gameLogic.js";
 import { getComputerChoice } from "./game/computerAI.js";
-import { showResult, uptadeScoreUI } from "./ui/updateUI.js";
+import { showResult, updateScoreUI } from "./ui/updateUI.js";
 import { getScore, saveScore } from "./storage/scoreStorage.js";
+import { showBattle } from "./ui/updateUI.js";
 
 const buttons = document.querySelectorAll("button");
 
 let score = getScore();
 
-uptadeScoreUI(score);
+updateScoreUI(score);
 
 buttons.forEach(button => {
     button.addEventListener("click", () => {
@@ -23,7 +24,7 @@ buttons.forEach(button => {
 
         saveScore(score);
 
-       uptadeScoreUI(score);
+        updateScoreUI(score);
 
         showResult(
             `Você ${playerChoice} | Computador: ${computerChoice} ${result}`
