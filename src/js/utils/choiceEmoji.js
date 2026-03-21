@@ -1,9 +1,9 @@
 export function getEmoji(choice){
 
     const emojis = {
-        pedra: "🪨",
-        papel: "📄",
-        tesoura: "✂️"
+        PEDRA: "🪨",
+        PAPEL: "📄",
+        TESOURA: "✂️"
     };
 
     return emojis[choice];
