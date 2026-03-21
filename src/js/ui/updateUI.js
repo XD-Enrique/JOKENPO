@@ -14,21 +14,31 @@ export function updateScoreUI(score) {
     document.getElementById("draws").textContent = score.draws;
 
 }
-export function showBattle(player, computer){
+export async function showBattle(player, computer) {
 
     const playerElement = document.getElementById("player-choice");
     const computerElement = document.getElementById("computer-choice");
 
+    playerElement.textContent = "✊";
+    computerElement.textContent = "✊";
+
+    for (let i = 0; i < 3; i++) {
+        playerElement.classList.remove("battle-animation");
+        computerElement.classList.remove("battle-animation");
+
+        void playerElement.offsetWidth;
+
+        playerElement.classList.add("battle-animation");
+        computerElement.classList.add("battle-animation");
+
+        await delay(450);
+    }
+
     playerElement.textContent = getEmoji(player);
     computerElement.textContent = getEmoji(computer);
 
-    playerElement.classList.remove("battle-animation");
-    computerElement.classList.remove("battle-animation");
+}
 
-    void playerElement.offsetWidth; 
-    void computerElement.offsetWidth;
-
-    playerElement.classList.add("battle-animation");
-    computerElement.classList.add("battle-animation");
-
+function delay(ms){
+    return new Promise(resolve => setTimeout(resolve, ms));
 }
