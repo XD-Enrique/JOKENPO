@@ -12,7 +12,7 @@ updateScoreUI(score);
 buttons.forEach(button => {
     button.addEventListener("click", () => {
 
-        const playerChoice = button.dataset.choice.toLowerCase();
+        const playerChoice = button.dataset.choice;
 
         const computerChoice = getComputerChoice();
 
@@ -34,26 +34,3 @@ buttons.forEach(button => {
 
     });
 });
-
-export function showBattle(player, computer){
-    const playerElement = document.getElementById("player-choice");
-    const computerElement = document.getElementById("computer-choice");
-
-    playerElement.textContent = getEmoji(player.toLowerCase());
-    computerElement.textContent = getEmoji(computer.toLowerCase());
-
-    playerElement.classList.remove("battle-animation");
-    computerElement.classList.remove("battle-animation");
-
-    void playerElement.offsetWidth; 
-    void computerElement.offsetWidth;
-
-    playerElement.classList.add("battle-animation");
-    computerElement.classList.add("battle-animation");
-
-    // Adicionar remoção após a animação para reset
-    setTimeout(() => {
-        playerElement.classList.remove("battle-animation");
-        computerElement.classList.remove("battle-animation");
-    }, 500);
-}
