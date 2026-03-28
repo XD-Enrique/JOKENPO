@@ -3,7 +3,7 @@ import { getComputerChoice } from "./game/computerAI.js";
 import { showResult, updateScoreUI, showBattle } from "./ui/updateUI.js";
 import { getScore, saveScore } from "./storage/scoreStorage.js";
 
-const buttons = document.querySelectorAll("button");
+const buttons = document.querySelectorAll('#selection-buttons button');
 
 let score = getScore();
 
