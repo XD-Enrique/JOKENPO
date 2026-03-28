@@ -36,9 +36,7 @@ button {
 @keyframes shake{
 
     0%   { transform: translateY(0) scale(1); }
-    25%  { transform: translateY(-10px) scale(1.1); }
-    50%  { transform: translateY(0) scale(1); }
-    75%  { transform: translateY(-10px) scale(1.1); }
+    50%  { transform: translateY(-10px) scale(1.1); }
     100% { transform: translateY(0) scale(1); }
 
 }
