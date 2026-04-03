@@ -13,6 +13,9 @@ export function updateScoreUI(score) {
     document.getElementById("losses").textContent = score.losses;
     document.getElementById("draws").textContent = score.draws;
 
+    document.getElementById("current-streak").textContent = score.currentStreak;
+    document.getElementById("best-streak").textContent = score.bestStreak;
+
 }
 export async function showBattle(player, computer) {
 
@@ -39,6 +42,6 @@ export async function showBattle(player, computer) {
 
 }
 
-function delay(ms){
+function delay(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }

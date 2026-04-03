@@ -19,9 +19,19 @@ buttons.forEach(button => {
 
         await showBattle(playerChoice, computerChoice);
 
-        if (result === "Você venceu!") score.wins++;
-        else if (result === "Computador venceu!") score.losses++;
-        else score.draws++;
+
+        if (result === "Você venceu!") {
+            score.wins++;
+            score.currentStreak++;
+
+            if (score.currentStreak > score.bestStreak) {
+                score.bestStreak = score.currentStreak;
+            }
+
+        } else if (result === "Computador venceu!") {
+            score.losses++;
+            score.currentStreak = 0;
+        } else score.draws++;
 
         saveScore(score);
         updateScoreUI(score);
@@ -35,7 +45,7 @@ buttons.forEach(button => {
 
 resetButton.addEventListener("click", () => {
 
-    const confirmReset = confirm("Tem certeza que deseja zerar o placar?");
+    const confirmReset = confirm("Tem certeza que deseja zerar o placar? \nTodo progresso será perdido.");
     if (!confirmReset) return;
     score = resetScore();
     updateScoreUI(score);
