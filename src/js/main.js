@@ -1,7 +1,8 @@
 import { checkWinner } from "./game/gameLogic.js";
 import { getComputerChoice } from "./game/computerAI.js";
-import { showResult, updateScoreUI, showBattle } from "./ui/updateUI.js";
+import { showResult, updateScoreUI, showBattle, showAchievement } from "./ui/updateUI.js";
 import { getScore, saveScore, resetScore } from "./storage/scoreStorage.js";
+import { achievementsList } from "./game/achievements.js";
 
 const buttons = document.querySelectorAll('#selection-buttons button');
 const resetButton = document.getElementById("reset-score");
@@ -34,7 +35,20 @@ buttons.forEach(button => {
         } else score.draws++;
 
         saveScore(score);
+
+        function checkNewAchievements() {
+            achievementsList.forEach(ach => {
+                if (ach.condition(score) && !score.unlockedAchievements.includes(ach.id)) {
+                    score.unlockedAchievements.push(ach.id);
+                    saveScore(score);
+                    showAchievement(ach);
+                }
+            });
+        }
+
         updateScoreUI(score);
+
+        checkNewAchievements();
 
         showResult(
             `${result}`

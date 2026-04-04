@@ -45,3 +45,15 @@ export async function showBattle(player, computer) {
 function delay(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
+
+export function showAchievement(achievement) {
+    const toast = document.getElementById("achievement-toast");
+    document.getElementById("ach-title").textContent = `🏆 Conquista: ${achievement.title}`;
+    document.getElementById("ach-desc").textContent = achievement.description;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 4000);
+}

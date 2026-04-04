@@ -11,7 +11,8 @@ export function getScore() {
         losses: 0,
         draws: 0,
         currentStreak: 0,
-        bestStreak: 0
+        bestStreak: 0,
+        unlockedAchievements: []
     };
 }
 
@@ -26,7 +27,8 @@ export function resetScore() {
         losses: 0,
         draws: 0,
         currentStreak: 0,
-        bestStreak: 0
+        bestStreak: 0,
+        unlockedAchievements: []
     };
 
     localStorage.setItem(KEY, JSON.stringify(score));

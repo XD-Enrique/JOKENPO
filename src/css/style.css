@@ -46,3 +46,25 @@ button {
     100% { transform: translateY(0) scale(1); }
 
 }
+
+#achievement-toast {
+    position: fixed;
+    bottom: -100px; /* Escondido inicialmente */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 2px solid #ffd700; /* Dourado */
+    transition: bottom 0.5s ease-in-out;
+    text-align: center;
+    z-index: 1000;
+}
+
+#achievement-toast.show {
+    bottom: 20px; /* Aparece no ecrã */
+}
+
+#achievement-toast h4 { margin: 0; color: #ffd700; }
+#achievement-toast p { margin: 5px 0 0; font-size: 14px; }
