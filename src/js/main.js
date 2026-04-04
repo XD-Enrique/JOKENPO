@@ -59,9 +59,9 @@ buttons.forEach(button => {
 
 resetButton.addEventListener("click", () => {
 
-    const confirmReset = confirm("Tem certeza que deseja zerar o placar? \nTodo progresso será perdido.");
+    const confirmReset = confirm("Tem certeza que deseja zerar o jogo? \nTodo progresso será perdido.");
     if (!confirmReset) return;
     score = resetScore();
     updateScoreUI(score);
-    showResult("Placar Zerado!");
+    showResult("Jogo Zerado!");
 });
