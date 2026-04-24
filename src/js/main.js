@@ -1,6 +1,6 @@
 import { checkWinner } from "./game/gameLogic.js";
 import { getComputerChoice } from "./game/computerAI.js";
-import { showResult, updateScoreUI, showBattle, showAchievement } from "./ui/updateUI.js";
+import { showResult, updateScoreUI, showBattle, showAchievement, renderAchievement } from "./ui/updateUI.js";
 import { getScore, saveScore, resetScore } from "./storage/scoreStorage.js";
 import { achievementsList } from "./game/achievements.js";
 
@@ -9,6 +9,7 @@ const resetButton = document.getElementById("reset-score");
 
 let score = getScore();
 updateScoreUI(score);
+renderAchievement(score);
 
 buttons.forEach(button => {
     button.addEventListener("click", async () => {
@@ -42,6 +43,7 @@ buttons.forEach(button => {
                     score.unlockedAchievements.push(ach.id);
                     saveScore(score);
                     showAchievement(ach);
+                    renderAchievement(score);
                 }
             });
         }
@@ -63,5 +65,6 @@ resetButton.addEventListener("click", () => {
     if (!confirmReset) return;
     score = resetScore();
     updateScoreUI(score);
+    renderAchievement(score);
     showResult("Jogo Zerado!");
 });

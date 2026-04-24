@@ -9,49 +9,58 @@
 </head>
 
 <body>
+    <div class="main-container">
+        <main>
+            <h1>JOKENPÔ!</h1>
 
-    <h1>JOKENPÔ!</h1>
+            <h2 id="result">Escolha uma opção</h2>
 
-    <h2 id="result">Escolha uma opção</h2>
+            <section id="selection-buttons">
+                <button data-choice="PEDRA">Pedra</button>
+                <button data-choice="PAPEL">Papel</button>
+                <button data-choice="TESOURA">Tesoura</button>
+            </section>
 
-    <section id="selection-buttons">
-        <button data-choice="PEDRA">Pedra</button>
-        <button data-choice="PAPEL">Papel</button>
-        <button data-choice="TESOURA">Tesoura</button>
-    </section>
+            <section id="battle">
 
-    <section id="battle">
+                <div class="player-side">
+                    <h3>Você</h3>
+                    <div id="player-choice" class="choice">?</div>
+                </div>
 
-        <div class="player-side">
-            <h3>Você</h3>
-            <div id="player-choice" class="choice">?</div>
-        </div>
+                <div class="vs">VS</div>
 
-        <div class="vs">VS</div>
+                <div class="computer-side">
+                    <h3>Computador</h3>
+                    <div id="computer-choice" class="choice">?</div>
+                </div>
 
-        <div class="computer-side">
-            <h3>Computador</h3>
-            <div id="computer-choice" class="choice">?</div>
-        </div>
+            </section>
 
-    </section>
+            <h3>PLACAR</h3>
 
-    <h3>PLACAR</h3>
+            <section id="score">
+                <p>Vitórias: <span id="wins">0</span></p>
+                <p>Derrotas: <span id="losses">0</span></p>
+                <p>Empates: <span id="draws">0</span></p>
+                <p>Sequência atual: <span id="current-streak">0</span></p>
+                <p>Melhor sequência: <span id="best-streak">0</span></p>
+                <button id="reset-score">Zerar Jogo</button>
+            </section>
+        </main>
 
-    <section id="score">
-        <p>Vitórias: <span id="wins">0</span></p>
-        <p>Derrotas: <span id="losses">0</span></p>
-        <p>Empates: <span id="draws">0</span></p>
-        <p>Sequência atual: <span id="current-streak">0</span></p>
-        <p>Melhor sequência: <span id="best-streak">0</span></p>
-        <button id="reset-score">Zerar Jogo</button>
-    </section>
+        <aside id="achievements-aside">
+            <h3>🏆 Galeria de Troféus</h3>
+            <div id="trophy-list">
 
-    <section id="achievement-toast">
-        <h4 id="ach-title"></h4>
-        <p id="ach-desc"></p>
-    </section>
+            </div> 
+        </aside>
 
+        <section id="achievement-toast">
+            <h4 id="ach-title"></h4>
+            <p id="ach-desc"></p>
+        </section>
+    </div>
     <script type="module" src="../src/js/main.js"></script>
 
 </body>

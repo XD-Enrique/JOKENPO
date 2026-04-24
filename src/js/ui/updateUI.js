@@ -1,4 +1,5 @@
 import { getEmoji } from "../utils/choiceEmoji.js";
+import { achievementsList } from "../game/achievements.js";
 
 export function showResult(text) {
 
@@ -56,4 +57,23 @@ export function showAchievement(achievement) {
     setTimeout(() => {
         toast.classList.remove("show");
     }, 4000);
+}
+
+export function renderAchievement(score) {
+    const trophyList = document.getElementById("trophy-list");
+    trophyList.innerHTML = "";
+
+    achievementsList.forEach(ach => {
+        const isUnlocked = score.unlockedAchievements.includes(ach.id);
+        const div = document.createElement('div');
+        div.className = `trophy-item ${isUnlocked ? 'unlocked' : ''}`;
+
+        div.innerHTML = `
+            <div class="trophy-icon">${isUnlocked ? '🏆' : '🔒'}</div>
+            <div class="trophy-title">${ach.title}</div>
+            <div class="trophy-desc">${ach.description}</div>
+        `;
+
+        trophyList.appendChild(div);
+    });
 }
