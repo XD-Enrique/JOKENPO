@@ -7,6 +7,7 @@ import { achievementsList } from "./game/achievements.js";
 const buttons = document.querySelectorAll('#selection-buttons button');
 const resetButton = document.getElementById("reset-score");
 
+let isBattling = false;
 let score = getScore();
 updateScoreUI(score);
 renderAchievement(score);
@@ -14,9 +15,13 @@ renderAchievement(score);
 buttons.forEach(button => {
     button.addEventListener("click", async () => {
 
+        if (isBattling) return;
+
+        isBattling = true;
+        buttons.forEach(b => b.disabled = true);
+
         const playerChoice = button.dataset.choice;
         const computerChoice = getComputerChoice();
-
         const result = checkWinner(playerChoice, computerChoice);
 
         await showBattle(playerChoice, computerChoice);
@@ -57,6 +62,8 @@ buttons.forEach(button => {
             `${result}`
         );
 
+        isBattling = false;
+        buttons.forEach(b => b.disabled = false);
     });
 });
 
