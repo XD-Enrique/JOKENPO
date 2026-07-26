@@ -2,6 +2,8 @@
 
 Um jogo clássico de **Pedra, Papel e Tesoura** com interface visual moderna, placar e conquistas desbloqueáveis.
 
+Acesse a versão online em: https://xd-enrique.github.io/JOKENPO/
+
 ![Tela do Jokenpô](src/assets/jokenpoScreen.png)
 
 ## Sobre
