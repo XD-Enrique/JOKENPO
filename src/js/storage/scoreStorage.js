@@ -7,6 +7,7 @@ export function getScore() {
     }
 
     return {
+        total: 0,
         wins: 0,
         losses: 0,
         draws: 0,
@@ -23,6 +24,7 @@ export function saveScore(score) {
 export function resetScore() {
 
     const score = {
+        total: 0,
         wins: 0,
         losses: 0,
         draws: 0,

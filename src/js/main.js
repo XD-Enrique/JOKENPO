@@ -21,6 +21,7 @@ buttons.forEach(button => {
 
         await showBattle(playerChoice, computerChoice);
 
+        score.total++;
 
         if (result === "Você venceu!") {
             score.wins++;

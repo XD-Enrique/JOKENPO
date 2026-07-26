@@ -10,6 +10,7 @@ export function showResult(text) {
 
 export function updateScoreUI(score) {
 
+    document.getElementById("total").textContent = score.total;
     document.getElementById("wins").textContent = score.wins;
     document.getElementById("losses").textContent = score.losses;
     document.getElementById("draws").textContent = score.draws;
