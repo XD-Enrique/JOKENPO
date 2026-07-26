@@ -1,7 +1,7 @@
 export const achievementsList = [
     {
         id: "first_win",
-        title: "Nascido pra Isso",
+        title: "Nasci pra Isso",
         description: "Ganhou a sua primeira partida!",
         condition: (score) => score.wins >= 1
     },
