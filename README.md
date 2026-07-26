@@ -22,7 +22,7 @@ Jokenpô é um jogo simples onde você enfrenta o computador em partidas de Pedr
 
 ## Estrutura do projeto
 
-- `public/index.html` - página principal do jogo.
+- `index.html` - página principal do jogo.
 - `src/css/style.css` - estilos e layout da aplicação.
 - `src/js/main.js` - lógica de interação do usuário e controle do fluxo do jogo.
 - `src/js/game/gameLogic.js` - regras de vitória do Jokenpô.
