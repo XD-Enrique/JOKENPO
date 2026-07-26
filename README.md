@@ -17,7 +17,7 @@ Jokenpô é um jogo simples onde você enfrenta o computador em partidas de Pedr
 
 ## Como jogar
 
-1. Abra `public/index.html` no navegador.
+1. Abra `index.html` no navegador.
 2. Clique em **Pedra**, **Papel** ou **Tesoura**.
 3. Veja o resultado da rodada e acompanhe o placar.
 4. Clique em **Zerar Jogo** para reiniciar o progresso.
