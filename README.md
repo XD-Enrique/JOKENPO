@@ -40,7 +40,3 @@ Jokenpô é um jogo simples onde você enfrenta o computador em partidas de Pedr
 - Atualização visual das escolhas do jogador e do computador
 - Galeria de troféus com conquistas desbloqueáveis
 - Botão para resetar o jogo e limpar o placar
-
-## Observações
-
-Para rodar o projeto corretamente, utilize um servidor local ou extensão como o Live Server do VS Code. Isso garante suporte a módulos ES e evita problemas de carregamento de arquivos locais.
